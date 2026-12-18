@@ -1,0 +1,57 @@
+# Build proof without a Mac: compile the app for the iOS Simulator (no signing,
+# no Apple account) and take screenshots of it running.
+#
+# MANUAL ONLY (workflow_dispatch). Public repo: macOS minutes are free. Run it
+# by hand when a build proof or screenshots are needed.
+# Never add push/schedule/pull_request triggers.
+name: ios-simulator
+
+on:
+  workflow_dispatch:
+    inputs:
+      host:
+        description: Site the app opens
+        default: https://test.webresume.live
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: Sync Capacitor (writes the generated config + web assets)
+        env:
+          WR_HOST: ${{ inputs.host }}
+        run: npm run sync
+      - name: Build for the simulator (unsigned)
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App \
+            -sdk iphonesimulator -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -40
+      - name: Run and take screenshots
+        run: |
+          set -e
+          UDID=$(xcrun simctl create shot "iPhone 16 Pro")
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          APP=$(find build/Build/Products -name 'App.app' -maxdepth 3 | head -1)
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl launch "$UDID" live.webresume.app
+          mkdir -p shots
+          for n in 1 2 3; do sleep 12; xcrun simctl io "$UDID" screenshot "shots/launch-$n.png"; done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: simulator-screenshots
+          path: shots/
+          retention-days: 7
