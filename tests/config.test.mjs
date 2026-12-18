@@ -32,3 +32,8 @@ test('plain http is refused except on the LAN', async () => {
   const dev = await load('http://192.168.1.50:3000');
   assert.equal(dev.server.cleartext, true);
 });
+
+test('a purchase is left open until the site has verified it', async () => {
+  const c = await load();
+  assert.equal(c.plugins.NativePurchases.autoFinishTransactions, false);
+});

@@ -36,6 +36,9 @@ const config: CapacitorConfig = {
     SplashScreen: { launchShowDuration: 600, launchAutoHide: true, backgroundColor: '#EFECE3', showSpinner: false },
     // Off until the Apple account exists (APNs key). See README "Push".
     PushNotifications: { presentationOptions: ['badge', 'sound', 'alert'] },
+    // The site finishes a purchase only after its server has checked it (webresume docs/apple-billing.md);
+    // the plugin's default would close it on arrival.
+    NativePurchases: { autoFinishTransactions: false },
   },
 };
 
