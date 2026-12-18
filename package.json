@@ -1,0 +1,28 @@
+{
+  "name": "webresume-ios",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WebResume for iPhone: a Capacitor shell around webresume.live",
+  "type": "module",
+  "dependencies": {
+    "@capacitor/app": "9.0.2",
+    "@capacitor/core": "9.2.0",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/haptics": "9.0.0",
+    "@capacitor/ios": "9.2.0",
+    "@capacitor/push-notifications": "9.0.2",
+    "@capacitor/share": "9.0.2",
+    "@capacitor/splash-screen": "9.0.2",
+    "@capgo/native-purchases": "9.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0",
+    "typescript": "7.1.2"
+  },
+  "scripts": {
+    "site": "node scripts/prepare.mjs",
+    "sync": "node scripts/prepare.mjs && cap sync ios",
+    "sync:test": "WR_HOST=https://test.webresume.live npm run sync",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
