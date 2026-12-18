@@ -22,7 +22,7 @@ iOS 16+.
 | `ios/App/App/PrivacyInfo.xcprivacy` | Privacy manifest: no tracking; file timestamps (C617.1), UserDefaults (CA92.1) |
 | `resources/icon.svg` | App icon source (site's `webresume-appicon.svg`, square: iOS rounds it) |
 | `.github/workflows/ios-simulator.yml` | Simulator build + screenshots. Manual only (macOS minutes cost 10x) |
-| `STORE.md` | App Store Connect prep: screenshots, privacy labels, review notes, demo account |
+| `STORE.md`, `store/` | App Store Connect prep: texts, privacy labels, review notes, purchases |
 
 ## Commands
 
